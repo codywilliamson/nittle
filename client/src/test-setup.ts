@@ -16,15 +16,22 @@ if (typeof Blob.prototype.stream !== "function") {
 // jsdom lacks the Web Animations API that svelte transitions call: finish at once
 if (typeof Element.prototype.animate !== "function") {
   Element.prototype.animate = function animate() {
+    let settled = false;
     const animation = {
       onfinish: null as null | (() => void),
-      cancel() {},
-      finish() {},
+      cancel() {
+        settled = true;
+      },
+      finish() {
+        if (settled) return;
+        settled = true;
+        animation.onfinish?.();
+      },
       currentTime: 0,
       play() {},
       pause() {},
     };
-    queueMicrotask(() => animation.onfinish?.());
+    queueMicrotask(() => animation.finish());
     return animation as unknown as Animation;
   };
 }
