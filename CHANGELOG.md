@@ -2,6 +2,16 @@
 
 All notable changes to nittle are documented here. This project follows [semantic versioning](https://semver.org).
 
+## [0.34.1](https://github.com/codywilliamson/nittle/compare/v0.34.0...v0.34.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** drop stale web overrides below astro minimums ([ea56984](https://github.com/codywilliamson/nittle/commit/ea5698459c5afcbfa4380e00890a415ca6c005c9))
+* **deps:** override demos cross-spawn to &gt;=7.1.1 ([d9bb543](https://github.com/codywilliamson/nittle/commit/d9bb543405a0832f52da52f4c856ce6e9a01d564))
+* **deps:** update root dev deps and patch security advisories ([d76631a](https://github.com/codywilliamson/nittle/commit/d76631ae1dd607883ba7180faee2d2d3c9dc927a))
+* **deps:** update web astro and starlight deps ([58f8c09](https://github.com/codywilliamson/nittle/commit/58f8c09e4c90e4dc12b03525496f93f7c10cda44))
+
 ## [0.34.0](https://github.com/codywilliamson/nittle/compare/v0.33.0...v0.34.0) (2026-10-30)
 
 

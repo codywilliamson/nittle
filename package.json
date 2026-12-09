@@ -1,6 +1,6 @@
 {
   "name": "nittle",
-  "version": "0.34.0",
+  "version": "0.34.1",
   "description": "Local git diff viewer with inline comments and structured agent feedback",
   "module": "src/index.ts",
   "type": "module",
