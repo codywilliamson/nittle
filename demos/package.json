@@ -14,18 +14,18 @@
     "build": "npm run capture && npm run record && npm run render && npm run publish-media"
   },
   "devDependencies": {
-    "@remotion/bundler": "^4.0.527",
-    "@remotion/cli": "^4.0.527",
-    "@remotion/renderer": "^4.0.527",
-    "@remotion/transitions": "4.0.527",
+    "@remotion/bundler": "4.0.539",
+    "@remotion/cli": "4.0.539",
+    "@remotion/renderer": "4.0.539",
+    "@remotion/transitions": "4.0.539",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "playwright": "^1.62.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "remotion": "^4.0.527",
+    "remotion": "4.0.539",
     "tsx": "^4.19.0",
-    "typescript": "^5.9.3",
+    "typescript": "^7.0.2",
     "typescript-language-server": "^6.0.2"
   },
   "overrides": {
