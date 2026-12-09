@@ -158,6 +158,7 @@ jobs:
       - name: style and audit the formula from a throwaway local tap
         run: |
           brew tap-new --no-git local/dist
+          brew trust local/dist
           tap_dir="$(brew --repository local/dist)"
           mkdir -p "$tap_dir/Formula"
           cp artifact/pkg/nittle.rb "$tap_dir/Formula/nittle.rb"
