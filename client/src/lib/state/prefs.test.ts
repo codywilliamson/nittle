@@ -74,14 +74,31 @@ describe("prefs store", () => {
     expect(b.fileView).toBe("single");
   });
 
-  it("toggleTheme flips the value and reflects it on the document", () => {
+  it("toggleTheme cycles light -> dark -> vice -> light and reflects it on the document", () => {
     const prefs = createPrefsStore({ storage: fakeStorage(), matchMedia: media(false) });
+    expect(prefs.theme).toBe("light");
+    expect(document.documentElement.dataset.theme).toBe("light");
     prefs.toggleTheme();
     expect(prefs.theme).toBe("dark");
     expect(document.documentElement.dataset.theme).toBe("dark");
     prefs.toggleTheme();
+    expect(prefs.theme).toBe("vice");
+    expect(document.documentElement.dataset.theme).toBe("vice");
+    prefs.toggleTheme();
     expect(prefs.theme).toBe("light");
     expect(document.documentElement.dataset.theme).toBe("light");
+  });
+
+  it("persists and round-trips vice theme through storage", () => {
+    const storage = fakeStorage();
+    const a = createPrefsStore({ storage, matchMedia: media(false) });
+    a.setTheme("vice");
+    expect(storage.data[`${PREFS_PREFIX}theme`]).toBe("vice");
+    expect(document.documentElement.dataset.theme).toBe("vice");
+
+    const b = createPrefsStore({ storage, matchMedia: media(false) });
+    expect(b.theme).toBe("vice");
+    expect(document.documentElement.dataset.theme).toBe("vice");
   });
 
   it("migrates legacy loupe-* keys to diffle-* on first read", () => {

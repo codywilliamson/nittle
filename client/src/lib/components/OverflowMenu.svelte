@@ -3,13 +3,14 @@
   import { tick } from "svelte";
   import { clickOutside } from "$lib/actions";
   import { scale } from "$lib/motion";
-  import type { FileView } from "$lib/state/prefs.svelte";
+  import type { FileView, Theme } from "$lib/state/prefs.svelte";
 
   type MenuAction = () => void | Promise<void>;
   interface Props {
     fileView: FileView;
     split: boolean;
     wrap: boolean;
+    theme: Theme;
     onRefresh: MenuAction;
     onToggleFileView: MenuAction;
     onToggleSplit: MenuAction;
@@ -28,6 +29,7 @@
     fileView,
     split,
     wrap,
+    theme,
     onRefresh,
     onToggleFileView,
     onToggleSplit,
@@ -46,7 +48,7 @@
     { shortcut: "o", label: fileView === "single" ? "All-files view" : "Single-file view", action: onToggleFileView },
     { shortcut: "s", label: split ? "Unified (all files)" : "Side-by-side (all files)", action: onToggleSplit },
     { shortcut: "w", label: wrap ? "No wrap" : "Wrap lines", action: onToggleWrap },
-    { shortcut: "t", label: "Toggle theme", action: onToggleTheme },
+    { shortcut: "t", label: `Toggle theme (${theme})`, action: onToggleTheme },
     { shortcut: "gw", label: "What's new", action: onWhatsNew },
     { shortcut: "?", label: "Keyboard shortcuts", action: onHelp },
   ]);

@@ -11,6 +11,11 @@
   --match-active-bg: #f2b830;
   --match-edge: #7a5400;
 }
+:root[data-theme="vice"] {
+  --match-bg: #573712;
+  --match-active-bg: #7d4c14;
+  --match-edge: #ffc86b;
+}
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     --match-bg: #f7e58f;

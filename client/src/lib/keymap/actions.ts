@@ -3,6 +3,7 @@
 import type { AppState } from "$lib/state/context";
 import { commitRange } from "$lib/diff/selectDrag";
 import { FILE_LEVEL } from "$lib/state/cursorSteps";
+import { withViewTransition } from "$lib/viewTransition";
 import { createCommentActions } from "./commentActions";
 import { createNavActions } from "./navActions";
 import { pagePosition } from "./pageMove";
@@ -85,7 +86,7 @@ export function createActions({ app, currentPath, halfPageRows }: ActionEnv): Pa
       if (analysis.scorecard) ui.toggleOverlay("scorecard");
     },
     "view.order": () => prefs.setFileOrder(prefs.fileOrder === "review" ? "tree" : "review"),
-    "view.theme": () => prefs.toggleTheme(),
+    "view.theme": () => withViewTransition(() => prefs.toggleTheme()),
     "view.split": () => prefs.toggleSplit(),
     "view.wrap": () => prefs.toggleWrap(),
     "view.files": () => prefs.setFileView(prefs.fileView === "single" ? "all" : "single"),

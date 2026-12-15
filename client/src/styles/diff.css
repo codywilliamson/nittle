@@ -290,6 +290,17 @@ body.selecting {
   --syn-tag: #9a3544;
   --syn-meta: #5e667f;
 }
+:root[data-theme="vice"] {
+  --syn-keyword: #ff85ba;
+  --syn-string: #6ef2cc;
+  --syn-number: #ffc96b;
+  --syn-comment: #9685b8;
+  --syn-func: #6ae4ff;
+  --syn-attr: #d8adff;
+  --syn-type: #ffa36b;
+  --syn-tag: #ff7a9f;
+  --syn-meta: #b7a6cf;
+}
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     --syn-keyword: #4e63d9;

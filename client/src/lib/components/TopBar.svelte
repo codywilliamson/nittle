@@ -4,6 +4,7 @@
   import RefreshCw from "@lucide/svelte/icons/refresh-cw";
   import Moon from "@lucide/svelte/icons/moon";
   import Sun from "@lucide/svelte/icons/sun";
+  import TreePalm from "@lucide/svelte/icons/tree-palm";
   import Columns2 from "@lucide/svelte/icons/columns-2";
   import WrapText from "@lucide/svelte/icons/wrap-text";
   import Rows3 from "@lucide/svelte/icons/rows-3";
@@ -33,7 +34,7 @@
   });
 </script>
 
-<header class="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-divider bg-surface px-3 py-2 min-[701px]:flex-nowrap">
+<header data-app-header class="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-divider bg-surface px-3 py-2 min-[701px]:flex-nowrap">
   <button class="rounded p-1.5 text-muted hover:bg-surface-2 lg:hidden" aria-label="Toggle file list" onclick={() => ui.openDrawer()}>
     <PanelLeft size={16} />
   </button>
@@ -74,6 +75,7 @@
       fileView={prefs.fileView}
       split={prefs.split}
       wrap={prefs.wrap}
+      theme={prefs.theme}
       onRefresh={() => diff.refresh()}
       onToggleFileView={() => prefs.setFileView(prefs.fileView === "single" ? "all" : "single")}
       onToggleSplit={() => prefs.toggleSplit()}
@@ -114,12 +116,12 @@
         <RefreshCw size={16} class={diff.refreshing ? "animate-spin" : ""} />
       </button>
       <button
-        class="rounded p-1.5 text-muted hover:bg-surface-2 hover:text-text"
+        class="rounded p-1.5 hover:bg-surface-2 {prefs.theme === 'vice' ? 'text-accent' : 'text-muted hover:text-text'}"
         aria-label="Theme: {prefs.theme} — switch"
-        title="Toggle theme (t)"
+        title="Theme: {prefs.theme} (t)"
         onclick={() => withViewTransition(() => prefs.toggleTheme())}
       >
-        {#if prefs.theme === "dark"}<Sun size={16} />{:else}<Moon size={16} />{/if}
+        {#if prefs.theme === "dark"}<Moon size={16} />{:else if prefs.theme === "vice"}<TreePalm size={16} />{:else}<Sun size={16} />{/if}
       </button>
       <button class="rounded p-1.5 text-muted hover:bg-surface-2 hover:text-text" aria-label="What's new" title="What's new (gw)" onclick={() => ui.toggleOverlay("whatsNew")}>
         <Sparkles size={16} />

@@ -61,6 +61,35 @@
   --ren-badge-text: #4456b1;
 }
 
+:root[data-theme="vice"] {
+  --bg: #100b1c;
+  --surface: #19122b;
+  --surface-2: #241a3d;
+  --border: #3d2e63;
+  --divider: #281e42;
+  --text: #f5edf8;
+  --muted: #b7a6cf;
+  --dim: #8c7aa8;
+  --accent: #ff5c97;
+  --accent-hover: #ff7eab;
+  --focus: #45e6e6;
+  --cursor: #45e6e6;
+  --on-accent: #120b1f;
+
+  --add-bg: #0e2829;
+  --add-gutter: #163f40;
+  --add-text: #5ef0c8;
+  --add-inline: #1a5152;
+  --del-bg: #2e1326;
+  --del-gutter: #4d1d3c;
+  --del-text: #ff8aa8;
+  --del-inline: #5d2146;
+  --mod-badge-bg: #382616;
+  --mod-badge-text: #ffc86b;
+  --ren-badge-bg: #132c3d;
+  --ren-badge-text: #6be3f5;
+}
+
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     --bg: #f6f7fc;

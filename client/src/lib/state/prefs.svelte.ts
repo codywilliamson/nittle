@@ -5,11 +5,11 @@
 import { readMigrated, writeKey, type StorageLike } from "./prefs-storage";
 import { DEFAULT_SPLIT_RATIO, clampSplitRatio } from "$lib/diff/splitRatio";
 
-export type Theme = "light" | "dark";
+export type Theme = "light" | "dark" | "vice";
 export type FileView = "all" | "single";
 export type FileOrder = "tree" | "review";
 
-const THEMES: Theme[] = ["light", "dark"];
+const THEMES: readonly Theme[] = ["light", "dark", "vice"];
 const LEGACY_THEMES: Record<string, Theme> = { claude: "light", "claude-dark": "dark" };
 const DEFAULT_SIDEBAR = 280;
 
@@ -126,7 +126,7 @@ export function createPrefsStore(deps: PrefsDeps = {}) {
     },
     setTheme,
     toggleTheme(): void {
-      setTheme(theme === "dark" ? "light" : "dark");
+      setTheme(THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length]!);
     },
     setSidebarWidth(px: number): void {
       sidebarWidth = px;

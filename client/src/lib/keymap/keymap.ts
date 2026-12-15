@@ -65,7 +65,7 @@ export const BINDINGS: Binding[] = [
   bind("g/", "Search", "Search all changed files", "search.all"),
 
   bind("m", "View", "File list: tree / review order", "view.order"),
-  bind("t", "View", "Light / dark theme", "view.theme"),
+  bind("t", "View", "Cycle theme (light / dark / vice)", "view.theme"),
   bind("s", "View", "Side-by-side / unified", "view.split"),
   bind("w", "View", "Wrap long lines", "view.wrap"),
   bind("o", "View", "Single-file / all files", "view.files"),
