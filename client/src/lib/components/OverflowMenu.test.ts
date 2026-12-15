@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/svelte";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { Theme } from "$lib/state/prefs.svelte";
 import OverflowMenu from "./OverflowMenu.svelte";
 
 const actions = {
@@ -12,11 +13,12 @@ const actions = {
   onHelp: vi.fn(),
 };
 
-function renderMenu(overrides: Partial<{ fileView: "all" | "single"; split: boolean; wrap: boolean }> = {}) {
+function renderMenu(overrides: Partial<{ fileView: "all" | "single"; split: boolean; wrap: boolean; theme: Theme }> = {}) {
   return render(OverflowMenu, {
     fileView: "all",
     split: false,
     wrap: false,
+    theme: "dark",
     ...actions,
     ...overrides,
   });
@@ -42,7 +44,7 @@ describe("OverflowMenu", () => {
       "Single-file view o",
       "Side-by-side (all files) s",
       "Wrap lines w",
-      "Toggle theme t",
+      "Toggle theme (dark) t",
       "What's new gw",
       "Keyboard shortcuts ?",
     ]);
@@ -54,13 +56,14 @@ describe("OverflowMenu", () => {
   });
 
   it("uses labels that describe how active toggles will change", async () => {
-    renderMenu({ fileView: "single", split: true, wrap: true });
+    renderMenu({ fileView: "single", split: true, wrap: true, theme: "vice" });
     await fireEvent.click(screen.getByRole("button", { name: "More tools" }));
     const menu = await screen.findByRole("menu", { name: "More tools" });
 
     expect(within(menu).getByRole("menuitem", { name: /All-files view/ })).toBeInTheDocument();
     expect(within(menu).getByRole("menuitem", { name: /Unified \(all files\)/ })).toBeInTheDocument();
     expect(within(menu).getByRole("menuitem", { name: /No wrap/ })).toBeInTheDocument();
+    expect(within(menu).getByRole("menuitem", { name: /Toggle theme \(vice\)/ })).toBeInTheDocument();
   });
 
   it("supports arrow, boundary, and escape keyboard navigation", async () => {

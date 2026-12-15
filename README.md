@@ -151,7 +151,7 @@ Press `?` in the UI for this list at any time; it is generated from the same key
 | key | action |
 | --- | --- |
 | `m` | File list: tree / review order |
-| `t` | Light / dark theme |
+| `t` | Cycle theme (light / dark / vice) |
 | `s` | Side-by-side / unified |
 | `w` | Wrap long lines |
 | `o` | Single-file / all files |
